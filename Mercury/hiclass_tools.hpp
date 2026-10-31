@@ -447,6 +447,20 @@ if (cosmo.gravity_model==0 || cosmo.gravity_model==1 || cosmo.gravity_model==2 |
 		}
 	}
 
+	// Expose only populated hi_class parameter entries (no massive neutrinos).
+	if (cosmo.num_ncdm == 0)
+	{
+		if (parallel.isRoot())
+		{
+			std::cout << "hiCLASS parameter check: allocated = "
+			          << num_entries
+			          << ", populated = "
+			          << i << std::endl;
+		}
+
+		class_filecontent.size = i;
+	}
+
 	COUT << " gevolution is calling hiclass..." << endl;
 
   if (input_init(&class_filecontent, &class_precision, &class_background, &class_thermo, &class_perturbs, &class_transfers, &class_primordial, &class_spectra, &class_nonlinear, &class_lensing, &class_output, class_errmsg) == _FAILURE_)
